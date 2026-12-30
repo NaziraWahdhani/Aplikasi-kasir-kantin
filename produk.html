@@ -270,7 +270,7 @@
 
             <!-- Kategori & Satuan -->
             <div class="row g-2">
-              <div class="col-12">
+              <div class="col-6">
                 <label for="prodCategory" class="form-label modal-field-label">Kategori Menu</label>
                 <select class="form-select modal-input" id="prodCategory" required>
                   <option value="" selected disabled>Kategori</option>
@@ -279,16 +279,22 @@
                   <option value="Snack & Gorengan">Snack &amp; Gorengan</option>
                 </select>
               </div>
-              <!-- <div class="col-12 col-sm-5">
+              <div class="col-6">
                 <label for="prodUnit" class="form-label modal-field-label">Satuan</label>
                 <input type="text" class="form-control modal-input" id="prodUnit" required placeholder="Porsi / Botol / Gelas">
-              </div> -->
+              </div>
             </div>
 
             <!-- Harga Beli & Harga Jual -->
-            <div class="col-12 col-sm-6">
-              <label for="prodSellPrice" class="form-label modal-field-label">Harga Jual (Rp)</label>
-              <input type="number" class="form-control modal-input" id="prodSellPrice" min="0" required placeholder="7000">
+            <div class="row g-2 w-100">
+              <div class="col-6">
+                <label for="prodBuyPrice" class="form-label modal-field-label">Harga Beli (Rp)</label>
+                <input type="number" class="form-control modal-input" id="prodBuyPrice" min="0" required placeholder="5000">
+              </div>
+              <div class="col-6">
+                <label for="prodSellPrice" class="form-label modal-field-label">Harga Jual (Rp)</label>
+                <input type="number" class="form-control modal-input" id="prodSellPrice" min="0" required placeholder="7000">
+              </div>
             </div>
 
             <!-- Stok Awal & Minimum Stok -->
