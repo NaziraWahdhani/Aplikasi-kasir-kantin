@@ -69,6 +69,9 @@ $(function () {
     });
   }
 
+  $.each(Store.get("transactions", []), function (_, tx) { transactions.unshift(tx); });
+  if (Store.get("transactions", []).length) $("#periodeEnd").val(Store.today());
+
   var currentPage = 1;
   var pageSize = $("#pageSizeSelect").val() || "5";
   var appliedStart = $("#periodeStart").val();

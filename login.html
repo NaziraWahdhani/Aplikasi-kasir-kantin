@@ -135,6 +135,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     $(document).ready(function () {
+      sessionStorage.removeItem("yuzki_kasir");
+
       // 1. Tampilkan / sembunyikan password
       $("#togglePasswordBtn").on("click", function () {
         const $input = $("#password");
@@ -166,12 +168,19 @@
           return;
         }
 
+        // Akun demo (bukan pengamanan sungguhan, tanpa server)
+        if (username.toLowerCase() !== "yuzki" || password !== "yuzki123") {
+          $alert.removeClass("alert-info d-none").addClass("alert-danger")
+            .text("Username atau password salah. Periksa kembali, atau hubungi admin.");
+          return;
+        }
+
         $alert.addClass("d-none");
         $btn.prop("disabled", true);
         $btn.find("span").text("Masuk...");
 
         // Simpan nama kasir agar bisa dibaca di dashboard.html
-        sessionStorage.setItem("yuzki_kasir", username);
+        sessionStorage.setItem("yuzki_kasir", "Yuzki");
 
         // Arahkan ke halaman dashboard
         window.location.href = "dashboard.html";

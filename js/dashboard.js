@@ -198,14 +198,8 @@ $(document).ready(function () {
   $(".btn-logout").on("click", function (e) {
     e.preventDefault();
     const targetUrl = $(this).attr("href");
-    if (confirm("Apakah Anda yakin ingin keluar dari shift ini?")) {
-      $("#toastMessage").text("Berhasil keluar dari sesi kasir.");
-      toastEl.show();
-      if (targetUrl && targetUrl !== "#") {
-        setTimeout(function () {
-          window.location.href = targetUrl;
-        }, 500);
-      }
-    }
+    popup("Keluar", "Apakah Anda yakin ingin keluar dari shift ini?", {
+      warn: true, yes: "Keluar", onYes: function () { window.location.href = targetUrl; }
+    });
   });
 });

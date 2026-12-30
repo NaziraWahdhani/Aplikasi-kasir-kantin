@@ -11,7 +11,7 @@ $(function () {
       unit: "Porsi",
       buyPrice: 5000,
       sellPrice: 7000,
-      image: "ab-6-a-xu-b-bi-r-9-k-vh-c-2-g-2-iz-ekm-t-zeoqb-8-i-uj-jowpc-wxg-2-u-um-5-d-ub-kn-68-fv-d-3-j-8-zf-pq-r-9-v-vd-hy-owmls-gfxsj-e-pk-1-fk-c-2-jzl-1-u-04-cl-7-g-evo-pi-p-pnao-y-qx-fwx-ia-pcmvi-3-tm-2-gp-qlo-p-ge-oedm-e-oens-16-nv-2-y-wuvn-wz-q-6-ms-5-qnm-s-dnfzmv-vf-fxn-tq-tml-4-l-wr-7-l-a-xpq-djir-988-zj-3-it-lbx-3-h-kjzv-d-np-5-k-caoml-2-h-1-t-rz-1-w-amz0.png"
+      image: ""
     },
     {
       id: 2,
@@ -24,7 +24,7 @@ $(function () {
       unit: "Porsi",
       buyPrice: 8000,
       sellPrice: 10000,
-      image: "ab-6-a-xu-d-2-nto-dxe-yam-2-b-pp-tp-pxud-1-t-4-u-0-zpk-1-rqd-3-ypt-ayg-d-42-o-jntjepj-d-30-hh-426-yu-qaf-9-v-h-nia-od-2-n-e-eou-li-3-n-5-d-55-a-bya-3-c-nen-19-t-760-u-ye-xd-fa-glw-25-vn-1-p-gp-gud-41699-v-dl-4-aghy-nc-i-hgsnbbb-io-0-eu-128-sulm-a-34-lwdy-bn-0-pz-5-skp-hvx-9-i-xc-g-bt-mgg-7-pm-h-7-ka-26-zno-sex-ma-gs-3-4-aj-8th-qahi-56-l-qz-uz-he-ft-ch0.png"
+      image: ""
     },
     {
       id: 3,
@@ -37,7 +37,7 @@ $(function () {
       unit: "Botol",
       buyPrice: 2500,
       sellPrice: 3000,
-      image: "ab-6-a-xu-dm-yj-nyn-46-hu-m-i-9-m-la-dr-p-9-w-ypfg-3-p-rqr-syzr-rxnpb-h-bf-7-zkn-vpe-se-7-d-to-0-l-3-g-n-5-jf-dj-nj-yeo-yl-u-jb-ci-4-q-4-o-wk-70-y-rvlyp-4-pi-b-603-q-4-l-6-eoqq-w-ddg-damjbss-q-9-wm-hc-mccn-b-xvzh-udxl-pda-joab-l-8-e-mb-7-sh-l-nb-gd-66-g-oprpabm-lzif-sg-8-kcd-l-smp-a-7-eunq-vpos-uo-ri-3-j-e-xyhd-id-dkz-loxn-w-7-b-0-g-f-aa-c-hqn-je-6-tt-vm0.png"
+      image: ""
     },
     {
       id: 4,
@@ -50,61 +50,11 @@ $(function () {
       unit: "Gelas",
       buyPrice: 2000,
       sellPrice: 4000,
-      image: "ab-6-a-xu-acd-5-fc-nzvo-255817-r-4-lka-idm-q-ug-ll-89-h-jfdt-8-y-hx-ld-h-pafb-s-idv-9-e-v-4-bci-7-q-g-jz-gg-7-iyccj-jdo-ld-lv-ez-fyq-fh-q-bxdr-6-rcvc-s-9-w-zr-s-yzy-u-4-v-u-7-dshh-sa-k-ltnriu-zpt-0-jvbt-mpi-nck-0-hpmz-v-77-lz-gx-6-e-qq-0-ns-2-o-j-1-qm-z-6-q-do-x-702-a-7-la-1-m-y-rzm-65-f-65-pqa-xjv-b-pe-p-gs-ir-5-g-4-ol-3-k-qjvj-8-sy-t-7-o-gs-0-z-oh-kh-x-720.png"
-    },
-    {
-      id: 5,
-      name: "Nasi Pecel",
-      category: "Makanan",
-      icon: "bi-cup-hot",
-      desc: "Sayur kangkung, taoge, bumbu kacang gurih pedas & rempeyek.",
-      stock: 7,
-      minStock: 10,
-      unit: "Porsi",
-      buyPrice: 5000,
-      sellPrice: 7000,
-      image: "ab-6-a-xu-b-bi-r-9-k-vh-c-2-g-2-iz-ekm-t-zeoqb-8-i-uj-jowpc-wxg-2-u-um-5-d-ub-kn-68-fv-d-3-j-8-zf-pq-r-9-v-vd-hy-owmls-gfxsj-e-pk-1-fk-c-2-jzl-1-u-04-cl-7-g-evo-pi-p-pnao-y-qx-fwx-ia-pcmvi-3-tm-2-gp-qlo-p-ge-oedm-e-oens-16-nv-2-y-wuvn-wz-q-6-ms-5-qnm-s-dnfzmv-vf-fxn-tq-tml-4-l-wr-7-l-a-xpq-djir-988-zj-3-it-lbx-3-h-kjzv-d-np-5-k-caoml-2-h-1-t-rz-1-w-amz0.png"
-    },
-    {
-      id: 6,
-      name: "Nasi Ayam Penyet",
-      category: "Makanan",
-      icon: "bi-egg-fried",
-      desc: "Ayam goreng krispi, sambal terasi uleg segar, tahu & lalapan.",
-      stock: 20,
-      minStock: 10,
-      unit: "Porsi",
-      buyPrice: 8000,
-      sellPrice: 10000,
-      image: "ab-6-a-xu-d-2-nto-dxe-yam-2-b-pp-tp-pxud-1-t-4-u-0-zpk-1-rqd-3-ypt-ayg-d-42-o-jntjepj-d-30-hh-426-yu-qaf-9-v-h-nia-od-2-n-e-eou-li-3-n-5-d-55-a-bya-3-c-nen-19-t-760-u-ye-xd-fa-glw-25-vn-1-p-gp-gud-41699-v-dl-4-aghy-nc-i-hgsnbbb-io-0-eu-128-sulm-a-34-lwdy-bn-0-pz-5-skp-hvx-9-i-xc-g-bt-mgg-7-pm-h-7-ka-26-zno-sex-ma-gs-3-4-aj-8th-qahi-56-l-qz-uz-he-ft-ch0.png"
-    },
-    {
-      id: 7,
-      name: "Air Mineral",
-      category: "Minuman",
-      icon: "bi-cup-straw",
-      desc: "Air mineral kemasan botol 600ml dingin & segar.",
-      stock: 15,
-      minStock: 20,
-      unit: "Botol",
-      buyPrice: 2500,
-      sellPrice: 3000,
-      image: "ab-6-a-xu-dm-yj-nyn-46-hu-m-i-9-m-la-dr-p-9-w-ypfg-3-p-rqr-syzr-rxnpb-h-bf-7-zkn-vpe-se-7-d-to-0-l-3-g-n-5-jf-dj-nj-yeo-yl-u-jb-ci-4-q-4-o-wk-70-y-rvlyp-4-pi-b-603-q-4-l-6-eoqq-w-ddg-damjbss-q-9-wm-hc-mccn-b-xvzh-udxl-pda-joab-l-8-e-mb-7-sh-l-nb-gd-66-g-oprpabm-lzif-sg-8-kcd-l-smp-a-7-eunq-vpos-uo-ri-3-j-e-xyhd-id-dkz-loxn-w-7-b-0-g-f-aa-c-hqn-je-6-tt-vm0.png"
-    },
-    {
-      id: 8,
-      name: "Es Teh Manis",
-      category: "Minuman",
-      icon: "bi-cup-straw",
-      desc: "Teh melati seduh wangi khas Mak Ti dengan gula tebu asli.",
-      stock: 40,
-      minStock: 15,
-      unit: "Gelas",
-      buyPrice: 2000,
-      sellPrice: 4000,
-      image: "ab-6-a-xu-acd-5-fc-nzvo-255817-r-4-lka-idm-q-ug-ll-89-h-jfdt-8-y-hx-ld-h-pafb-s-idv-9-e-v-4-bci-7-q-g-jz-gg-7-iyccj-jdo-ld-lv-ez-fyq-fh-q-bxdr-6-rcvc-s-9-w-zr-s-yzy-u-4-v-u-7-dshh-sa-k-ltnriu-zpt-0-jvbt-mpi-nck-0-hpmz-v-77-lz-gx-6-e-qq-0-ns-2-o-j-1-qm-z-6-q-do-x-702-a-7-la-1-m-y-rzm-65-f-65-pqa-xjv-b-pe-p-gs-ir-5-g-4-ol-3-k-qjvj-8-sy-t-7-o-gs-0-z-oh-kh-x-720.png"
+      image: ""
     }
   ];
+
+  products = Store.get("products", products);
 
   var activeCategory = "all";
   var searchQuery = "";
@@ -140,6 +90,7 @@ $(function () {
   }
 
   function updateKPI() {
+    Store.set("products", products);
     $("#totalMenuCount").text(products.length);
     var totalSell = 0;
     var totalBuy = 0;
@@ -261,7 +212,7 @@ $(function () {
 
     var maxBytes = 5 * 1024 * 1024;
     if (file.size > maxBytes) {
-      alert("Ukuran foto maksimal 5MB.");
+      popup("Foto terlalu besar", "Ukuran foto maksimal 5MB.", { warn: true });
       $(this).val("");
       return;
     }
@@ -335,15 +286,15 @@ $(function () {
     var finalImage = uploadedImageData || $("#existingImageData").val() || "";
 
     var payload = {
-      name: $.trim($("#prodName").val()),
+      name: Store.clean($.trim($("#prodName").val())),
       category: category,
       icon: iconMap[category] || "bi-box-seam",
-      unit: $.trim($("#prodUnit").val()) || "Porsi",
+      unit: Store.clean($.trim($("#prodUnit").val())) || "Porsi",
       stock: parseInt($("#prodStock").val(), 10) || 0,
       minStock: parseInt($("#prodMinStock").val(), 10) || 1,
       buyPrice: parseInt($("#prodBuyPrice").val(), 10) || 0,
       sellPrice: parseInt($("#prodSellPrice").val(), 10) || 0,
-      desc: $.trim($("#prodDesc").val()) || "Menu kantin Yuzki Mak Ti.",
+      desc: Store.clean($.trim($("#prodDesc").val())) || "Menu kantin Yuzki Mak Ti.",
       image: finalImage
     };
 

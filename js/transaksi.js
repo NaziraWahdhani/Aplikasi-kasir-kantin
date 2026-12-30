@@ -9,6 +9,17 @@ $(function () {
   var txSuccessModal = new bootstrap.Modal(document.getElementById("txSuccessModal"));
   var receiptModal = new bootstrap.Modal(document.getElementById("receiptModal"));
 
+  // Pilihan produk mengikuti halaman Produk
+  var saved = Store.get("products", null);
+  if (saved) {
+    $("#selectProduct").empty();
+    $.each(saved, function (_, p) {
+      $("#selectProduct").append($("<option>", { value: p.id, text: p.name + " (Rp " + p.sellPrice.toLocaleString("id-ID") + ")" })
+        .attr({ "data-name": p.name, "data-price": p.sellPrice }));
+    });
+  }
+  $("#txDate").val(Store.today().split("-").reverse().join("/"));
+
   function formatRp(num) {
     return "Rp " + Number(num || 0).toLocaleString("id-ID");
   }
@@ -72,31 +83,27 @@ $(function () {
   }
 
   function buildReceiptData() {
-    var buyer = $.trim($("#buyerName").val()) || "Zira";
-    var dateVal = $.trim($("#txDate").val()) || "20/11/2026";
+    var buyer = Store.clean($.trim($("#buyerName").val())) || "Umum";
+    var dateVal = $.trim($("#txDate").val()) || Store.today().split("-").reverse().join("/");
     var spotVal = $.trim($("#diningSpot").val()) || "Gazebo Belakang";
     var kasir = $.trim($("#kasirName").text().replace("Kasir:", "")) || "Yuzki";
 
-    var itemsForReceipt = cart.length > 0
-      ? cart.slice()
-      : [
-          { name: "Nasi Pecel", price: 7000, qty: 1 },
-          { name: "Air Mineral", price: 3000, qty: 1 }
-        ];
+    var itemsForReceipt = cart.slice();
 
     var subtotal = 0;
     $.each(itemsForReceipt, function (_, item) {
       subtotal += item.price * item.qty;
     });
 
-    var cashVal = cart.length > 0 ? getCash() : (getCash() > 0 ? getCash() : 50000);
+    var cashVal = getCash();
     var changeVal = Math.max(0, cashVal - subtotal);
 
     return {
       kasir: kasir,
       pelanggan: buyer,
       waktuTipe: dateVal + " • " + orderType,
-      tempat: spotVal,
+      tempat: Store.clean(spotVal),
+      type: orderType,
       items: itemsForReceipt,
       total: subtotal,
       cash: cashVal,
@@ -203,7 +210,25 @@ $(function () {
 
   // Tambah Transaksi -> Tampilkan popup "Transaksi berhasil ditambahkan"
   $("#btnAddTransaction").on("click", function () {
+    if (cart.length === 0) {
+      popup("Keranjang kosong", "Tambahkan menu terlebih dahulu.", { warn: true });
+      return;
+    }
+    if (getCash() < getSubtotal()) {
+      popup("Uang kurang", "Uang pembeli kurang " + formatRp(getSubtotal() - getCash()) + ".", { warn: true });
+      return;
+    }
     var receiptSnapshot = buildReceiptData();
+    var history = Store.get("transactions", []);
+    history.push({
+      id: Date.now(), date: Store.today(),
+      time: new Date().toTimeString().slice(0, 5) + " WIB",
+      kasir: receiptSnapshot.kasir, buyer: receiptSnapshot.pelanggan,
+      type: receiptSnapshot.type,
+      location: $.trim($("#diningSpot").val()) ? receiptSnapshot.tempat : "",
+      payment: "Tunai", cash: receiptSnapshot.cash, items: receiptSnapshot.items
+    });
+    Store.set("transactions", history);
     lastReceipt = receiptSnapshot;
 
     totalSalesToday += receiptSnapshot.total;
@@ -211,7 +236,15 @@ $(function () {
     $("#totalPenjualanHariIni").text(formatRp(totalSalesToday));
     $("#totalTransaksiCount").text(totalTxCount + " Struk");
 
-    txSuccessModal.show();
+    popup("Transaksi tersimpan", "Transaksi berhasil disimpan.", {
+      onOk: function () {
+        $("#buyerName, #diningSpot").val("");
+        $("#cashInput").val(0);
+        renderCart();
+      }
+    });
+    cart = [];
+    renderCart();
   });
 
   // Setelah klik "Mengerti" pada popup sukses, reset keranjang
@@ -225,7 +258,11 @@ $(function () {
 
   // Tampilkan Struk
   $("#btnShowReceipt").on("click", function () {
-    var data = lastReceipt || buildReceiptData();
+    if (cart.length === 0 && !lastReceipt) {
+      popup("Belum ada pesanan", "Tambahkan menu untuk menampilkan struk.", { warn: true });
+      return;
+    }
+    var data = cart.length > 0 ? buildReceiptData() : lastReceipt;
     populateReceiptModal(data);
     receiptModal.show();
   });
